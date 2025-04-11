@@ -12,7 +12,7 @@ public struct CloseButton: View {
         
     }
    public var body: some View {
-        Image(systemName: "xmark.circle")
+        Image(systemName: "xmark.circle.fill")
             .foregroundStyle(Color.primary)
     }
 }
