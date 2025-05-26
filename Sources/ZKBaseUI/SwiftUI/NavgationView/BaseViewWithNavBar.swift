@@ -31,7 +31,7 @@ public struct BaseViewWithNavBar<Content: View>: View {
                         .foregroundStyle(Color.primary)
                 }
                 ToolbarItem(placement: .topBarLeading) {
-                    Button { // 自定义的 nav back button
+                    Button {
                         self.presentMode.wrappedValue.dismiss()
                     } label: {
                         NavBackButton()
@@ -41,6 +41,13 @@ public struct BaseViewWithNavBar<Content: View>: View {
     }
 }
 
+// !!!: - to enable back gasture
+extension UINavigationController {
+    override open func viewDidLoad() {
+        super.viewDidLoad()
+        interactivePopGestureRecognizer?.delegate = nil
+    }
+}
 //#Preview {
 //    BaseViewWithNavBar()
 //}
